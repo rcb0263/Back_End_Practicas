@@ -1,17 +1,32 @@
-const sumaRecursiva = (arr: number[]): number => {
-    if(arr.length <= 0){
-        return 0;
-    }
-    let valor = arr.at(-1);
-    if(!valor){
-        valor=0;
-    }
-    arr.pop()
-    valor = valor + sumaRecursiva(arr)
-    return valor;
+type Usuario = {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
 }
  
-// Ejemplo de uso:
-const numeros = [1, 2, 3, 4, 5, 6];
-const resultadoSuma = sumaRecursiva(numeros);
-console.log(`La suma recursiva es: ${resultadoSuma}`); // Debería imprimir 15
+const procesarUsuarios = (usuarios: Usuario[]): string =>{
+    //
+    const filtrada = usuarios.filter((u)=> u.id<=5)
+    const frases:string[] = filtrada.map((n)=> {
+        return "Nombre: "+n.name+", Username: "+n.username;
+    })
+    const Final = frases.reduce((acc, curr, index) => {
+        if (index === 0) {       // .at(0)
+            return curr;
+        }else{
+            return acc + ", " + curr;
+        }
+    }, "");
+    return Final;
+}
+ 
+// Ejemplo de uso (puedes crear un array de usuarios de prueba):
+const usuariosDePrueba = [
+    { id: 1, name: 'Juan', username: 'juanito', email: 'juan@example.com' },
+    { id: 2, name: 'Maria', username: 'mariita', email: 'maria@example.com' },
+    { id: 6, name: 'Pedro', username: 'pedrito', email: 'pedro@example.com' }
+];
+ 
+const resultadoProcesado = procesarUsuarios(usuariosDePrueba);
+console.log(`Resultado procesado: ${resultadoProcesado}`); // Debería imprimir "Nombre: Juan, Username: juanito, Nombre: Maria, Username: mariita"
