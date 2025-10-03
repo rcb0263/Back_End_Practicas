@@ -1,32 +1,31 @@
-type Usuario = {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
+import axios from "axios";
+
+type Usuario =  {
+    userId: number,
+    id: number,
+    title: string
+    body:string
 }
- 
-const procesarUsuarios = (usuarios: Usuario[]): string =>{
-    //
-    const filtrada = usuarios.filter((u)=> u.id<=5)
-    const frases:string[] = filtrada.map((n)=> {
-        return "Nombre: "+n.name+", Username: "+n.username;
+const obtenerTitulosDePosts = async (): Promise<string[]> =>{
+    const URL= "https://jsonplaceholder.typicode.com/posts"
+    const titulos = await axios.get(URL).then((response)=>{
+        const titulos:string[] = response.data.map((t:Usuario)=>{
+            return t.title
+        })
+        return titulos;
     })
-    const Final = frases.reduce((acc, curr, index) => {
-        if (index === 0) {       // .at(0)
-            return curr;
-        }else{
-            return acc + ", " + curr;
-        }
-    }, "");
-    return Final;
+    return titulos;
 }
  
-// Ejemplo de uso (puedes crear un array de usuarios de prueba):
-const usuariosDePrueba = [
-    { id: 1, name: 'Juan', username: 'juanito', email: 'juan@example.com' },
-    { id: 2, name: 'Maria', username: 'mariita', email: 'maria@example.com' },
-    { id: 6, name: 'Pedro', username: 'pedrito', email: 'pedro@example.com' }
-];
+
+// Ejemplo con async/await (opcional, para practicar):
+async function ejecutarObtenerTitulos() {
+  try {
+    const titulos = await obtenerTitulosDePosts();
+    console.log(`Títulos de los posts (con async/await): ${titulos}`);
+  } catch (error) {
+    console.error(`Error al obtener los títulos (con async/await): ${error}`);
+  }
+}
  
-const resultadoProcesado = procesarUsuarios(usuariosDePrueba);
-console.log(`Resultado procesado: ${resultadoProcesado}`); // Debería imprimir "Nombre: Juan, Username: juanito, Nombre: Maria, Username: mariita"
+ejecutarObtenerTitulos();
