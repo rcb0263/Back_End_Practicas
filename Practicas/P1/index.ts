@@ -18,7 +18,6 @@ const obtenerTitulosDePosts = async (): Promise<string[]> =>{
 }
  
 
-// Ejemplo con async/await (opcional, para practicar):
 async function ejecutarObtenerTitulos() {
   try {
     const titulos = await obtenerTitulosDePosts();
